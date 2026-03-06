@@ -1,0 +1,226 @@
+.lp-hero {
+  position: relative;
+  padding: 0;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  overflow: hidden;
+  background-color: var(--Navy-Blue, #0e184b);
+
+  @include md-up {
+    height: 100vh;
+    min-height: 991px;
+  }
+
+  &-swiper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+
+    .swiper-slide {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+
+      @include md-up {
+        object-position: top center;
+      }
+    }
+  }
+
+  &__slide-container {
+    position: relative;
+    height: 100%;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    @include md-up {
+      justify-content: flex-end;
+    }
+  }
+
+  &__right {
+    display: none;
+    
+    @include md-up {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 45px;
+      width: 100%;
+      max-width: 450px;
+      margin-top: -50px; // adjust visual center relative to background
+    }
+  }
+
+  &__text {
+    width: 100%;
+    img {
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  // Global UI overlay
+  &__ui {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+    
+    &-container {
+      position: relative;
+      height: 100%;
+    }
+  }
+
+  &__info {
+    position: absolute;
+    bottom: 250px;
+    left: 15px;
+    color: #fff;
+    text-shadow: 0px 4px 4.5px rgba(0,0,0,0.37);
+    pointer-events: auto;
+
+    @include md-up {
+      bottom: 270px;
+      left: 15px;
+    }
+
+    @include xl-up {
+      left: 0;
+    }
+  }
+
+  &__name {
+    font-family: var(--body-font, "Sofia Pro");
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.2;
+    margin: 0 0 5px 0;
+  }
+  
+  &__grafts {
+    font-family: var(--body-font, "Sofia Pro");
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  &-pagination {
+    position: absolute !important;
+    bottom: 220px !important;
+    left: 15px !important;
+    width: auto !important;
+    display: flex;
+    gap: 8px;
+    pointer-events: auto;
+
+    @include md-up {
+      bottom: 230px !important;
+      left: 15px !important;
+    }
+
+    @include xl-up {
+      left: 0 !important;
+    }
+
+    .swiper-pagination-bullet {
+      width: 11px;
+      height: 11px;
+      background: transparent;
+      border: 2px solid #fff;
+      opacity: 1;
+      margin: 0 !important;
+
+      &-active {
+        background: #fff;
+      }
+    }
+  }
+
+  &__mobile-cta {
+    position: absolute;
+    bottom: 110px;
+    left: 15px;
+    right: 15px;
+    pointer-events: auto;
+    display: block;
+
+    @include md-up {
+      display: none;
+    }
+  }
+
+  &__ratings {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: auto;
+    width: 100%;
+    max-width: 402px;
+    display: flex;
+    justify-content: center;
+    padding: 0 15px;
+
+    img {
+      width: 100%;
+      height: auto;
+      max-width: 320px;
+    }
+
+    @include md-up {
+      bottom: 40px;
+      padding: 0;
+
+      img {
+        max-width: none;
+      }
+    }
+  }
+
+  .lp-cta-wrapper {
+    margin: 0 auto;
+    text-align: center;
+    width: 100%;
+    
+    .lp-btn {
+      width: 100%;
+      max-width: 100%;
+      @include md-up {
+        max-width: 358px;
+      }
+    }
+
+    .lp-cta-subtitle {
+      color: rgba(255,255,255,0.89);
+      margin-top: 7px;
+    }
+  }
+}
